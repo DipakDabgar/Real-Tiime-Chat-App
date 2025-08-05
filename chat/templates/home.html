@@ -2,52 +2,63 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Group Chat</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
             font-family: sans-serif;
             background: linear-gradient(to right, #0062E6, #33AEFF);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        
+
         .chat {
-            width: 350px;
-            height: auto;
-            margin: 100px auto;
+            width: 90%;
+            max-width: 400px;
             background: white;
-            box-shadow: 0 0 50px 0 rgba(0, 0, 0, .3);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
             border-radius: 20px;
         }
-        
+
         .chat-title {
-            flex: 1;
-            height: 50px;
             background: #2A8BF2;
             color: white;
             text-align: center;
-            line-height: 50px;
+            padding: 15px 10px;
             font-weight: bold;
             border-radius: 20px 20px 0 0;
         }
-        
+
+        .chat-title h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
         .chat-form {
             padding: 20px;
         }
-        
+
         input[type="text"] {
-            width: 97%;
-            height: 35px;
+            width: 100%;
+            height: 40px;
             border: 1px solid #2A8BF2;
             border-radius: 5px;
             padding-left: 10px;
             font-size: 16px;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
-        
+
         input[type="submit"] {
             width: 100%;
-            height: 40px;
+            height: 45px;
             background: #2A8BF2;
             color: white;
             border: none;
@@ -55,9 +66,21 @@
             font-size: 16px;
             cursor: pointer;
         }
-        
+
         input[type="submit"]:hover {
             background: #1E73D9;
+        }
+
+        @media (max-width: 480px) {
+            .chat-title h1 {
+                font-size: 18px;
+            }
+
+            input[type="text"],
+            input[type="submit"] {
+                font-size: 15px;
+                height: 38px;
+            }
         }
     </style>
 </head>

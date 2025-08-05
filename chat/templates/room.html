@@ -2,97 +2,139 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ room }} - Django Chat</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
             font-family: sans-serif;
             background: linear-gradient(to right, #0062E6, #33AEFF);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        
+
         .chat {
-            width: 500px;
-            height: 500px;
-            margin: 50px auto;
+            width: 90%;
+            max-width: 500px;
+            height: 90vh;
             background: white;
-            box-shadow: 0 0 50px 0 rgba(0, 0, 0, .3);
+            box-shadow: 0 0 50px rgba(0, 0, 0, .3);
             border-radius: 20px;
             display: flex;
             flex-direction: column;
         }
-        
+
         .chat-title {
-            height: 50px;
             background: #2A8BF2;
             color: white;
             text-align: center;
-            line-height: 10px;
+            padding: 15px 10px;
             font-weight: bold;
             border-radius: 20px 20px 0 0;
         }
-        
+
+        .chat-title h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
         .chat-messages {
             flex: 1;
-            padding: 20px;
+            padding: 15px;
             overflow-y: auto;
             background: #f8f9fa;
         }
-        
+
         .message {
             margin-bottom: 10px;
             padding: 10px;
             border-radius: 10px;
-            max-width: 70%;
+            max-width: 75%;
             word-wrap: break-word;
         }
-        
+
         .sent {
             background: #2A8BF2;
             color: white;
             margin-left: auto;
-            margin-right: 0;
         }
-        
+
         .received {
             background: #e9ecef;
             color: #333;
             margin-right: auto;
-            margin-left: 0;
         }
-        
+
         .chat-form {
             display: flex;
-            padding: 20px;
+            padding: 15px;
             background: white;
             border-radius: 0 0 20px 20px;
         }
-        
+
         #message {
             flex: 1;
-            height: 35px;
+            height: 40px;
             border: 1px solid #2A8BF2;
             border-radius: 20px;
             padding: 0 15px;
-            font-size: 16px;
+            font-size: 15px;
             margin-right: 10px;
         }
-        
+
         #send {
-            width: 80px;
-            height: 37px;
+            padding: 0 20px;
+            height: 40px;
             background: #2A8BF2;
             color: white;
             border: none;
             border-radius: 20px;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
+            white-space: nowrap;
         }
-        
+
         #send:hover {
             background: #1E73D9;
         }
+
+        @media (max-width: 480px) {
+            .chat-title h1 {
+                font-size: 18px;
+            }
+
+            .chat-form {
+                flex-direction: row;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            #message {
+                flex: 1;
+                height: 38px;
+                font-size: 14px;
+                margin-right: 10px;
+            }
+
+            #send {
+                height: 38px;
+                font-size: 14px;
+                padding: 0 15px;
+            }
+
+            .chat {
+                height: 95vh;
+            }
+        }
     </style>
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <body>
@@ -100,11 +142,13 @@
         <div class="chat-title">
             <h1>{{ room }}</h1>
         </div>
+
         <div class="chat-messages" id="messages">
             <!-- Messages will be displayed here -->
         </div>
+
         <div class="chat-form">
-            <form id="post-form">
+            <form id="post-form" style="display: flex; width: 100%;">
                 {% csrf_token %}
                 <input type="hidden" id="username" value="{{ username }}">
                 <input type="hidden" id="room_id" value="{{ room_details.id }}">
@@ -128,14 +172,12 @@
                     csrfmiddlewaretoken: $('[name=csrfmiddlewaretoken]').val(),
                 },
                 success: function (data) {
-                    //alert(data);  // Remove this for production
+                    // Message sent successfully
                 }
             });
             document.getElementById('message').value = '';
         });
-    </script>
 
-    <script type="text/javascript">
         $(document).ready(function () {
             setInterval(function () {
                 $.ajax({
@@ -145,7 +187,7 @@
                         $("#messages").html(response);
                     },
                     error: function (response) {
-                        //alert('An error occurred');
+                        // Error handling
                     }
                 });
             }, 1000);
