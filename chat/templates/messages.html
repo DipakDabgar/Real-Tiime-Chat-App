@@ -1,0 +1,7 @@
+
+{% for message in messages %}
+    <div class="message {% if message.user == request.session.username %}sent{% else %}received{% endif %}">
+        <strong>{{ message.user }}:</strong> {{ message.value }}
+        <br><small>{{ message.date }}</small>
+    </div>
+{% endfor %}

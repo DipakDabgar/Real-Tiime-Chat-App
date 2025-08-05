@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ room }} - Django Chat</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background: linear-gradient(to right, #0062E6, #33AEFF);
+        }
+        
+        .chat {
+            width: 500px;
+            height: 500px;
+            margin: 50px auto;
+            background: white;
+            box-shadow: 0 0 50px 0 rgba(0, 0, 0, .3);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-title {
+            height: 50px;
+            background: #2A8BF2;
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        
+        .sent {
+            background: #2A8BF2;
+            color: white;
+            margin-left: auto;
+            margin-right: 0;
+        }
+        
+        .received {
+            background: #e9ecef;
+            color: #333;
+            margin-right: auto;
+            margin-left: 0;
+        }
+        
+        .chat-form {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        #message {
+            flex: 1;
+            height: 35px;
+            border: 1px solid #2A8BF2;
+            border-radius: 20px;
+            padding: 0 15px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        #send {
+            width: 80px;
+            height: 37px;
+            background: #2A8BF2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        #send:hover {
+            background: #1E73D9;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="chat">
+        <div class="chat-title">
+            <h1>{{ room }}</h1>
+        </div>
+        <div class="chat-messages" id="messages">
+            <!-- Messages will be displayed here -->
+        </div>
+        <div class="chat-form">
+            <form id="post-form">
+                {% csrf_token %}
+                <input type="hidden" id="username" value="{{ username }}">
+                <input type="hidden" id="room_id" value="{{ room_details.id }}">
+                <input type="text" id="message" placeholder="Type your message..." autocomplete="off" required>
+                <input type="submit" id="send" value="Send">
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $(document).on('submit', '#post-form', function (e) {
+            e.preventDefault();
+            
+            $.ajax({
+                type: 'POST',
+                url: '/send',
+                data: {
+                    username: $('#username').val(),
+                    room_id: $('#room_id').val(),
+                    message: $('#message').val(),
+                    csrfmiddlewaretoken: $('[name=csrfmiddlewaretoken]').val(),
+                },
+                success: function (data) {
+                    //alert(data);  // Remove this for production
+                }
+            });
+            document.getElementById('message').value = '';
+        });
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            setInterval(function () {
+                $.ajax({
+                    type: 'GET',
+                    url: '/getMessages/{{ room }}/',
+                    success: function (response) {
+                        $("#messages").html(response);
+                    },
+                    error: function (response) {
+                        //alert('An error occurred');
+                    }
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
